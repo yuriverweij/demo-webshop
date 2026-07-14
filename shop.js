@@ -22,6 +22,14 @@ function addToBasket(product) {
   localStorage.setItem("basket", JSON.stringify(basket));
 }
 
+function addMultipleToBasket(product, count) {
+  const basket = getBasket();
+  for (let i = 0; i < count; i++) {
+    basket.push(product);
+  }
+  localStorage.setItem("basket", JSON.stringify(basket));
+}
+
 function clearBasket() {
   localStorage.removeItem("basket");
 }
@@ -77,6 +85,11 @@ if (document.readyState !== "loading") {
 const origAddToBasket = window.addToBasket;
 window.addToBasket = function (product) {
   origAddToBasket(product);
+  renderBasketIndicator();
+};
+const origAddMultipleToBasket = window.addMultipleToBasket;
+window.addMultipleToBasket = function (product, count) {
+  origAddMultipleToBasket(product, count);
   renderBasketIndicator();
 };
 const origClearBasket = window.clearBasket;

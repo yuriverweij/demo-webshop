@@ -48,6 +48,13 @@
           >
             Add to Basket
           </button>
+          <button
+            id="addFiveToBasket"
+            class="cart-action-btn"
+            aria-label="Add 5 Apples to basket"
+          >
+            Add 5 to Basket
+          </button>
         </div>
       </div>
     </main>
@@ -64,6 +71,9 @@
     <script>
       document.getElementById("addToBasket").onclick = function () {
         addToBasket("apple");
+      };
+      document.getElementById("addFiveToBasket").onclick = function () {
+        addMultipleToBasket("apple", 5);
       };
     </script>
   </body>
