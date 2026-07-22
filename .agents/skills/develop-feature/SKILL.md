@@ -1,6 +1,9 @@
 ---
 name: develop-feature
-description: Develop a feature from a scrumboard user story. Fetches the story with get-user-story, asks implementation questions, implements the change, then tests it with test-userstory.
+description: >
+  Develop a feature from a scrumboard user story. Fetches the story with get-user-story,
+  asks implementation questions, implements the change, writes e2e tests with write-e2e-test,
+  then validates with test-userstory.
 ---
 
 # Develop Feature
@@ -50,7 +53,13 @@ During implementation:
 - Update docs or fixtures only when required by the story.
 - Run relevant local checks when available.
 
-### Step 5 — Test the user story
+### Step 5 — Write e2e tests
+
+Use the `write-e2e-test` skill to write automated Playwright e2e tests covering the acceptance criteria.
+
+The tests should verify the core behavior described in the user story and guard against future regressions.
+
+### Step 6 — Test the user story
 
 Use the `test-user-story` skill with the fetched user story and implemented behavior to validate the feature.
 
