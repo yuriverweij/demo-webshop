@@ -4,6 +4,12 @@ const PRODUCTS = {
   lemon: { name: "Lemon", emoji: "🍋" },
 };
 
+const AVAILABLE_FRUITS = ["apple", "banana", "lemon"];
+
+function getRandomFruit() {
+  return AVAILABLE_FRUITS[Math.floor(Math.random() * AVAILABLE_FRUITS.length)];
+}
+
 function getBasket() {
   try {
     const basket = localStorage.getItem("basket");
